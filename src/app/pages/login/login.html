@@ -1,0 +1,40 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <h2>TaskSphere</h2>
+    <p class="subtitle">Welcome back! Please login to your account</p>
+
+    <div class="input-group">
+      <input [(ngModel)]="email" required />
+      <label>Email</label>
+    </div>
+
+    <div class="input-group password-group">
+      <input 
+        [(ngModel)]="password" 
+        [type]="showPassword ? 'text' : 'password'" 
+        required
+      />
+      <label>Password</label>
+
+      <span class="toggle" (click)="showPassword = !showPassword">
+        {{ showPassword ? '🙈' : '👁️' }}
+      </span>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary">Sign in</button>
+    </div>
+
+    <div class="divider">OR</div>
+
+    <p class="register-link">
+      Don't have an account?
+    </p>
+
+    <button class="btn secondary" (click)="goToRegister()">Sign up</button>
+
+  </div>
+
+</div>

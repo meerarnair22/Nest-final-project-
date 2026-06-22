@@ -1,0 +1,44 @@
+<div class="sidebar" [class.collapsed]="isCollapsed">
+<button class="toggle-btn" (click)="toggleSidebar()">
+   <h2 class="logo">TaskSphere  ☰</h2>  
+  </button>
+  
+
+  <a routerLink="/home">🏠 Home</a>
+
+  <a routerLink="/dashboard">📝Dashboard</a>
+  <a routerLink="/tasks">✅ Tasks</a>
+    <a routerLink="/profile">👤 Profile</a>
+    <a routerLink="/settings">⚙️ Settings</a>
+  
+
+<div class="sidebar" [class.collapsed]="isCollapsed">
+
+  <button class="toggle-btn" (click)="toggleSidebar()">
+    ☰
+  </button>
+
+  <h2 class="logo">TaskSphere</h2>
+
+  <a routerLink="/home" routerLinkActive="active">
+    🏠 <span>Home</span>
+  </a>
+
+  <a routerLink="/dashboard" routerLinkActive="active">
+    📊 <span>Dashboard</span>
+  </a>
+
+  <a routerLink="/tasks" routerLinkActive="active">
+    ✅ <span>Tasks</span>
+  </a>
+
+  <a routerLink="/profile" routerLinkActive="active">
+    👤 <span>Profile</span>
+  </a>
+
+  <a routerLink="/settings" routerLinkActive="active">
+    ⚙️ <span>Settings</span>
+  </a>
+
+</div>
+</div>

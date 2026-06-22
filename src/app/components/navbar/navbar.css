@@ -1,0 +1,86 @@
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 220px;
+  background: linear-gradient(180deg, #0f172a, #020617);
+  color: #e2e8f0;
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+  z-index: 1000;
+}
+
+
+.sidebar.collapsed {
+  width: 70px;
+}
+
+
+.logo {
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 30px;
+  white-space: nowrap;
+}
+
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: #e2e8f0;
+  font-size: 20px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #94a3b8;
+  padding: 12px 14px;
+  margin: 6px 0;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+  font-size: 15px;
+}
+
+.sidebar a:hover {
+  background: rgba(99, 102, 241, 0.2);
+  color: #ffffff;
+  transform: translateX(5px);
+}
+
+
+.sidebar a.active {
+  background: linear-gradient(135deg, #6366f1, #3b82f6);
+  color: white;
+}
+
+
+.sidebar a i {
+  font-size: 18px;
+}
+
+
+.sidebar.collapsed a span {
+  display: none;
+}
+
+.sidebar.collapsed .logo {
+  font-size: 16px;
+}
+.main-content {
+  margin-left: 220px;
+  transition: margin-left 0.3s ease;
+}
+
+.sidebar.collapsed ~ .main-content {
+  margin-left: 70px;
+}

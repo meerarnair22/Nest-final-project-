@@ -1,0 +1,56 @@
+
+@media (max-width: 768px) {
+
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: fixed;
+    width: 70px;
+    z-index: 1000;
+  }
+
+  .main-content {
+    margin-left: 70px !important;
+    padding: 15px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr !important;
+  }
+
+  .profile-container {
+    grid-template-columns: 1fr !important;
+  }
+
+  .tasks-container {
+    padding: 10px;
+  }
+}
+
+.light-mode {
+  background: #f5f7fa;
+  color: #111;
+}
+
+.light-mode .card,
+.light-mode .section {
+  background: white;
+  color: black;
+}
+.app-layout {
+  display: flex;
+}
+
+
+app-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.main-content {
+  flex: 1;
+  min-height: 100vh;
+  background: #0b1a33;
+}

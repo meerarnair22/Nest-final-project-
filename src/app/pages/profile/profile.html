@@ -1,0 +1,86 @@
+<div class="profile-container" *ngIf="user">
+
+
+  <div class="profile-card">
+
+    <img 
+      [src]="user.avatar || 'assets/default-avatar.png'" 
+      class="avatar"
+      alt="Profile"
+    />
+
+    <h2 class="name" *ngIf="!isEditing">{{ user.name }}</h2>
+    <input *ngIf="isEditing" [(ngModel)]="user.name" placeholder="Enter name" />
+
+
+    <p class="role" *ngIf="!isEditing">{{ user.role }}</p>
+    <input *ngIf="isEditing" [(ngModel)]="user.role" placeholder="Enter role" />
+
+
+    <button class="edit-btn" (click)="toggleEdit()">
+      {{ isEditing ? '💾 Save' : '✏️ Edit Profile' }}
+    </button>
+
+  </div>
+
+
+  <div class="profile-details">
+
+
+    <div class="section">
+      <h3>Personal Info</h3>
+
+      <div class="info-grid">
+
+     
+        <p *ngIf="!isEditing"><span>Email</span> {{ user.email }}</p>
+        <input *ngIf="isEditing" [(ngModel)]="user.email" placeholder="Enter email" />
+
+      
+        <p *ngIf="!isEditing"><span>Location</span> {{ user.location }}</p>
+        <input *ngIf="isEditing" [(ngModel)]="user.location" placeholder="Enter location" />
+
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Statistics</h3>
+
+      <div class="stats">
+        <div class="box">
+          <h2>{{ stats.totalTasks }}</h2>
+          <p>Total Tasks</p>
+        </div>
+
+        <div class="box success">
+          <h2>{{ stats.completed }}</h2>
+          <p>Completed</p>
+        </div>
+
+        <div class="box info">
+          <h2>{{ stats.productivity }}%</h2>
+          <p>Productivity</p>
+        </div>
+      </div>
+    </div>
+
+  
+    <div class="section">
+      <h3>Skills</h3>
+
+      <div class="skills">
+        <span *ngFor="let skill of user.skills">
+          {{ skill }}
+        </span>
+      </div>
+
+   
+      <div *ngIf="isEditing" class="add-skill">
+        <input [(ngModel)]="newSkill" placeholder="Add skill" />
+        <button (click)="addSkill()">Add</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>

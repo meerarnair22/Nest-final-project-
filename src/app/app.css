@@ -1,0 +1,29 @@
+.main-content {
+  margin-left: 220px;
+  transition: margin-left 0.3s;
+  padding: 20px;
+}
+
+.main-content.collapsed {
+  margin-left: 70px;
+}
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #1a0033, #000000);
+  color: white;
+}
+.layout {
+  display: flex;
+}
+
+.main-content {
+  margin-left: 220px;
+  padding: 25px;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.main-content.collapsed {
+  margin-left: 70px;
+}

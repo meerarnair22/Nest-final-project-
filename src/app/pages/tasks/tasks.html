@@ -1,0 +1,55 @@
+<div class="tasks-container">
+
+  <h2>My Tasks</h2>
+
+  <div class="add-task">
+    <input 
+      [(ngModel)]="newTask" 
+      placeholder="Enter new task..." 
+    />
+
+    <button class="add-btn" (click)="addTask()">
+      ➕ Add
+    </button>
+  </div>
+
+ 
+  <div class="task-list">
+
+    <div 
+      class="task-card"
+      *ngFor="let task of tasks; let i = index"
+      [class.completed]="task.completed"
+    >
+
+      <div class="task-left">
+
+        <div 
+          class="status-dot"
+          [class.done]="task.completed"
+        ></div>
+
+        <div class="task-info">
+          <h4>{{ task.title }}</h4>
+          <p>{{ task.completed ? 'Completed' : 'Pending' }}</p>
+        </div>
+
+      </div>
+
+      <div class="actions">
+
+        <button class="complete" (click)="markComplete(i)">
+          ✔
+        </button>
+
+        <button class="delete" (click)="deleteTask(i)">
+          🗑
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
